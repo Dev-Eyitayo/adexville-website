@@ -1,0 +1,953 @@
+/* ==========================================================================
+   TOP BAR & NAVIGATION
+   ========================================================================== */
+.topbar {
+  background-color: var(--green-dark);
+  color: var(--white);
+  font-size: 0.85rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.topbar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 0.55rem;
+  flex-wrap: wrap;
+}
+
+.topbar__group {
+  display: flex;
+  align-items: center;
+  gap: 1.4rem;
+  flex-wrap: wrap;
+}
+
+.topbar__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.topbar__item i {
+  color: var(--orange-brand);
+}
+
+.topbar__dispatch strong {
+  color: #ffb27a;
+  font-weight: 600;
+}
+
+.topbar__link:hover {
+  color: #ffb27a;
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background-color: var(--white);
+  border-bottom: 2px solid var(--green-deep);
+  box-shadow: 0 2px 12px rgba(8, 97, 19, 0.08);
+}
+
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding-block: 0.9rem;
+}
+
+.brand-lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.brand-lockup__mark {
+  width: 2.5rem;
+  height: 2.5rem;
+  flex-shrink: 0;
+}
+
+.brand-lockup__text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.brand-lockup__name {
+  font-family: var(--font-heading);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--green-deep);
+  letter-spacing: -0.015em;
+}
+
+.brand-lockup__sub {
+  font-family: var(--font-heading);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--orange-brand);
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 1.75rem;
+}
+
+.site-nav__links {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.site-nav__link {
+  font-family: var(--font-heading);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--ink-900);
+  padding-block: 0.35rem;
+  border-bottom: 2px solid transparent;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.site-nav__link:hover {
+  color: var(--green-deep);
+  border-bottom-color: var(--orange-brand);
+}
+
+.mobile-menu-btn {
+  display: none;
+  align-items: center;
+  gap: 0.45rem;
+  background-color: var(--green-deep);
+  color: var(--white);
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 0.55rem 0.85rem;
+  font-family: var(--font-heading);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.mobile-drawer {
+  display: none;
+  background-color: var(--green-deep);
+  color: var(--white);
+  padding: 1.25rem var(--gutter) 1.75rem;
+}
+
+.mobile-drawer--open {
+  display: block;
+}
+
+.mobile-drawer__links {
+  list-style: none;
+  margin: 0 0 1.25rem;
+  padding: 0;
+}
+
+.mobile-drawer__link {
+  display: block;
+  padding-block: 0.8rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+  font-family: var(--font-heading);
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   HERO: FULL-WIDTH PHOTOGRAPH WITH DEEP GREEN OVERLAY
+   ========================================================================== */
+.hero {
+  position: relative;
+  min-height: clamp(540px, 76vh, 690px);
+  display: flex;
+  align-items: center;
+  background-color: var(--green-dark);
+  color: var(--white);
+  overflow: hidden;
+}
+
+.hero__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 25%;
+}
+
+.hero__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    95deg,
+    rgba(5, 52, 10, 0.92) 0%,
+    rgba(8, 97, 19, 0.82) 52%,
+    rgba(8, 97, 19, 0.54) 100%
+  );
+}
+
+.hero__content {
+  position: relative;
+  z-index: 2;
+  padding-block: clamp(3.5rem, 7vw, 5.5rem);
+  max-width: 740px;
+}
+
+.hero__title {
+  font-size: clamp(2.35rem, 4.6vw, 3.65rem);
+  font-weight: 700;
+  color: var(--white);
+  line-height: 1.1;
+  margin-bottom: 1.25rem;
+}
+
+.hero__lead {
+  font-size: clamp(1.08rem, 1.4vw, 1.22rem);
+  color: rgba(255, 255, 255, 0.92);
+  max-width: 58ch;
+  margin: 0 0 2rem;
+}
+
+.hero__actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 2.25rem;
+}
+
+.hero__location {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.24);
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.hero__location i {
+  color: var(--orange-brand);
+}
+
+/* ==========================================================================
+   DISPATCH & TRUST STRIP (Deep Green + Burnt Orange Accent)
+   ========================================================================== */
+.dispatch-strip {
+  background-color: var(--green-deep);
+  color: var(--white);
+  border-top: 3px solid var(--orange-brand);
+}
+
+.dispatch-strip__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.dispatch-strip__item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.35rem 1.5rem;
+  border-right: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.dispatch-strip__item:first-child {
+  padding-left: 0;
+}
+
+.dispatch-strip__item:last-child {
+  border-right: none;
+}
+
+.dispatch-strip__icon {
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: var(--radius-sm);
+  background-color: rgba(255, 255, 255, 0.12);
+  color: #ffb27a;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+
+.dispatch-strip__label {
+  display: block;
+  font-size: 0.82rem;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.dispatch-strip__value {
+  font-family: var(--font-heading);
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--white);
+}
+
+/* ==========================================================================
+   PRODUCTS SHOWCASE (Main Focus)
+   ========================================================================== */
+.products-section {
+  padding-block: var(--section-pad);
+  background-color: var(--white);
+}
+
+.products-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem;
+  flex-wrap: wrap;
+  margin-bottom: 2.75rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 2px solid var(--neutral-200);
+}
+
+/* Category 1: Day-Old Chicks Feature Band */
+.chicks-feature {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 2.5rem;
+  align-items: stretch;
+  background-color: var(--neutral-50);
+  border: 1px solid var(--neutral-200);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  margin-bottom: 3rem;
+}
+
+.chicks-feature__photo {
+  position: relative;
+  min-height: 360px;
+}
+
+.chicks-feature__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.chicks-feature__body {
+  padding: clamp(1.75rem, 3vw, 2.5rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.chicks-feature__title {
+  font-size: 1.65rem;
+  font-weight: 700;
+  color: var(--green-deep);
+  margin-bottom: 0.5rem;
+}
+
+.breed-pills-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.breed-item {
+  padding: 0.85rem 1rem;
+  background-color: var(--white);
+  border: 1px solid var(--neutral-200);
+  border-left: 3px solid var(--green-bright);
+  border-radius: var(--radius-sm);
+}
+
+.breed-item__name {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--ink-900);
+  margin-bottom: 0.15rem;
+}
+
+.breed-item__note {
+  font-size: 0.88rem;
+  color: var(--ink-500);
+}
+
+/* Category 2: Specialty Poultry Split Band */
+.specialty-band {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 2.5rem;
+  align-items: center;
+  background-color: var(--green-deep);
+  color: var(--white);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  margin-bottom: 3rem;
+}
+
+.specialty-band__content {
+  padding: clamp(1.75rem, 3.5vw, 2.75rem);
+}
+
+.specialty-band__title {
+  font-size: 1.65rem;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 0.5rem;
+}
+
+.specialty-band__desc {
+  color: rgba(255, 255, 255, 0.88);
+  margin: 0 0 1.5rem;
+}
+
+.specialty-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem 1.5rem;
+  list-style: none;
+  margin: 0 0 1.75rem;
+  padding: 0;
+}
+
+.specialty-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 600;
+  font-size: 0.98rem;
+  padding-bottom: 0.55rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.specialty-list i {
+  color: #ffb27a;
+  font-size: 0.85rem;
+}
+
+.specialty-band__photo {
+  height: 100%;
+  min-height: 340px;
+}
+
+.specialty-band__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Category 3 & 4: Farm Inputs & Farm Produce Two-Panel Directory */
+.catalogue-two-col {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem;
+}
+
+.catalogue-panel {
+  border: 1px solid var(--neutral-200);
+  border-top: 4px solid var(--green-deep);
+  border-radius: var(--radius-md);
+  background-color: var(--neutral-50);
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.catalogue-panel--orange {
+  border-top-color: var(--orange-brand);
+}
+
+.catalogue-panel__title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--green-deep);
+  margin-bottom: 0.45rem;
+}
+
+.catalogue-panel__intro {
+  color: var(--ink-700);
+  margin: 0 0 1.25rem;
+}
+
+.catalogue-rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--neutral-200);
+}
+
+.catalogue-rows li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--neutral-200);
+}
+
+.catalogue-rows__icon {
+  width: 2rem;
+  height: 2rem;
+  border-radius: var(--radius-sm);
+  background-color: var(--green-tint);
+  color: var(--green-deep);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 0.1rem;
+}
+
+.catalogue-panel--orange .catalogue-rows__icon {
+  background-color: rgba(216, 90, 0, 0.12);
+  color: var(--orange-brand);
+}
+
+.catalogue-rows__name {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  color: var(--ink-900);
+  display: block;
+}
+
+.catalogue-rows__sub {
+  font-size: 0.92rem;
+  color: var(--ink-500);
+}
+
+/* ==========================================================================
+   HATCHERY PARTNERS
+   ========================================================================== */
+.hatcheries-section {
+  padding-block: var(--section-pad);
+  background-color: var(--neutral-100);
+  border-top: 1px solid var(--neutral-200);
+  border-bottom: 1px solid var(--neutral-200);
+}
+
+.hatcheries-wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: 3rem;
+  align-items: center;
+}
+
+.hatcheries-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.hatchery-badge {
+  background-color: var(--white);
+  border: 1px solid var(--neutral-200);
+  border-radius: var(--radius-sm);
+  padding: 1.15rem 1rem;
+  text-align: center;
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--green-deep);
+  transition: border-color 0.2s ease, transform 0.15s ease;
+}
+
+.hatchery-badge:hover {
+  border-color: var(--orange-brand);
+  transform: translateY(-2px);
+}
+
+.hatchery-badge--cta {
+  background-color: var(--green-deep);
+  color: var(--white);
+  border-color: var(--green-deep);
+  font-size: 0.92rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hatchery-badge--cta:hover {
+  background-color: var(--orange-brand);
+  border-color: var(--orange-brand);
+}
+
+/* ==========================================================================
+   SERVICES SECTION (Deep Green Branded Section)
+   ========================================================================== */
+.services-section {
+  padding-block: var(--section-pad);
+  background-color: var(--green-deep);
+  color: var(--white);
+}
+
+.services-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem;
+  flex-wrap: wrap;
+  margin-bottom: 2.5rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.services-groups {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem;
+}
+
+.service-group-box {
+  background-color: rgba(5, 52, 10, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: var(--radius-md);
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+.service-group-box__title {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #ffb27a;
+  margin-bottom: 1rem;
+}
+
+.service-check-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem 1.25rem;
+}
+
+.service-check-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 500;
+}
+
+.service-check-list i {
+  color: var(--orange-brand);
+  font-size: 0.9rem;
+}
+
+.advisory-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.advisory-item h4 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 0.25rem;
+}
+
+.advisory-item p {
+  margin: 0;
+  font-size: 0.94rem;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* ==========================================================================
+   ORDERING & CONTACT
+   ========================================================================== */
+.ordering-contact-section {
+  padding-block: var(--section-pad);
+  background-color: var(--white);
+}
+
+.ordering-banner {
+  background-color: var(--green-tint);
+  border: 1px solid var(--neutral-200);
+  border-left: 5px solid var(--orange-brand);
+  border-radius: var(--radius-md);
+  padding: 1.75rem clamp(1.5rem, 3vw, 2.5rem);
+  margin-bottom: 3rem;
+}
+
+.ordering-banner__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.5rem;
+}
+
+.ordering-banner__days {
+  font-family: var(--font-heading);
+  font-size: clamp(1.25rem, 2.2vw, 1.65rem);
+  font-weight: 700;
+  color: var(--green-deep);
+}
+
+.ordering-steps-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--neutral-200);
+}
+
+.order-step__num {
+  display: inline-block;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: var(--orange-brand);
+  margin-bottom: 0.35rem;
+}
+
+.order-step__title {
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: var(--green-deep);
+  margin-bottom: 0.3rem;
+}
+
+.order-step__desc {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--ink-700);
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 2.5rem;
+  align-items: start;
+}
+
+.contact-info-list {
+  margin-top: 1.5rem;
+  border-top: 1px solid var(--neutral-200);
+}
+
+.contact-info-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1.1rem 0;
+  border-bottom: 1px solid var(--neutral-200);
+}
+
+.contact-info-row__icon {
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: var(--radius-sm);
+  background-color: var(--green-tint);
+  color: var(--green-deep);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.contact-info-row strong {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: 0.9rem;
+  color: var(--ink-500);
+  margin-bottom: 0.15rem;
+}
+
+.contact-info-row a:hover {
+  color: var(--orange-brand);
+}
+
+.contact-form-box {
+  background-color: var(--neutral-50);
+  border: 1px solid var(--neutral-200);
+  border-radius: var(--radius-md);
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+.contact-form-box h3 {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--green-deep);
+  margin-bottom: 0.4rem;
+}
+
+.contact-form-box p {
+  margin: 0 0 1.25rem;
+  font-size: 0.95rem;
+  color: var(--ink-700);
+}
+
+.form-stack {
+  display: grid;
+  gap: 0.95rem;
+}
+
+.form-group label {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--ink-900);
+  margin-bottom: 0.3rem;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid var(--neutral-200);
+  border-radius: var(--radius-sm);
+  background-color: var(--white);
+  font-family: var(--font-body);
+  font-size: 0.98rem;
+  color: var(--ink-900);
+}
+
+/* ==========================================================================
+   FOOTER (Deep Green Branded)
+   ========================================================================== */
+.site-footer {
+  background-color: var(--green-dark);
+  color: var(--white);
+  border-top: 4px solid var(--orange-brand);
+  padding-block: 3.5rem 2rem;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 0.85fr 0.95fr 1.15fr;
+  gap: 2.25rem;
+  padding-bottom: 2.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.footer-col__heading {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #ffb27a;
+  margin-bottom: 1rem;
+}
+
+.footer-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.footer-list a:hover {
+  color: #ffb27a;
+}
+
+.footer-socials {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+.social-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 0.9rem;
+  border-radius: var(--radius-sm);
+  background-color: rgba(255, 255, 255, 0.12);
+  color: var(--white);
+  font-family: var(--font-heading);
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition: background-color 0.2s ease;
+}
+
+.social-btn:hover {
+  background-color: var(--orange-brand);
+}
+
+.footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding-top: 1.5rem;
+  font-size: 0.88rem;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .chicks-feature,
+  .specialty-band,
+  .catalogue-two-col,
+  .hatcheries-wrap,
+  .services-groups,
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dispatch-strip__grid,
+  .ordering-steps-row {
+    grid-template-columns: 1fr;
+  }
+
+  .dispatch-strip__item {
+    padding-inline: 0;
+    border-right: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  }
+
+  .dispatch-strip__item:last-child {
+    border-bottom: none;
+  }
+
+  .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .topbar__group:first-child .topbar__item:first-child {
+    display: none;
+  }
+
+  .site-nav {
+    display: none;
+  }
+
+  .mobile-menu-btn {
+    display: inline-flex;
+  }
+
+  .breed-pills-grid,
+  .specialty-list,
+  .service-check-list,
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hatcheries-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
