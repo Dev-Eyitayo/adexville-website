@@ -146,7 +146,7 @@ export const Header: React.FC = () => {
             onClick={() => setMenuOpen(false)}
           >
             <i className="fa-solid fa-comments" aria-hidden="true" />
-            <span>Enquire Now</span>
+            <span>Reserve Your Stock</span>
           </a>
         </div>
       </header>
