@@ -101,12 +101,12 @@ import zartechLogo from '../assets/logos/zartech.png';
 import supremeLogo from '../assets/logos/supreme.png';
 import sayedLogo from '../assets/logos/sayed.png';
 
-export const HATCHERY_PARTNERS: { name: string; logo?: string }[] = [
+export const HATCHERY_PARTNERS: { name: string; logo?: string; showName?: boolean }[] = [
   { name: 'CHI Farms', logo: chiLogo },
   { name: 'Agrited', logo: agritedLogo },
-  { name: 'Amo Farm', logo: amoLogo },
-  { name: 'Zartech', logo: zartechLogo },
-  { name: 'Supreme', logo: supremeLogo },
+  { name: 'Amo Farm', logo: amoLogo, showName: true },
+  { name: 'Zartech', logo: zartechLogo, showName: true },
+  { name: 'Supreme', logo: supremeLogo, showName: true },
   { name: 'Sayed Farms', logo: sayedLogo },
   { name: 'Yammfy' },
 ];

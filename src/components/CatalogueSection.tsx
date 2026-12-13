@@ -219,11 +219,18 @@ export const CatalogueSection: React.FC = () => {
             {HATCHERY_PARTNERS.map((partner) => (
               <div key={partner.name} className="hatchery-badge" title={partner.name}>
                 {partner.logo ? (
-                  <img
-                    src={partner.logo}
-                    alt={`${partner.name} logo`}
-                    className="hatchery-badge__logo"
-                  />
+                  <>
+                    <img
+                      src={partner.logo}
+                      alt={`${partner.name} logo`}
+                      className={`hatchery-badge__logo ${
+                        partner.showName ? 'hatchery-badge__logo--with-label' : ''
+                      }`}
+                    />
+                    {partner.showName && (
+                      <span className="hatchery-badge__label">{partner.name}</span>
+                    )}
+                  </>
                 ) : (
                   <span>{partner.name}</span>
                 )}
