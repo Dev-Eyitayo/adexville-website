@@ -111,6 +111,8 @@ export const HATCHERY_PARTNERS: { name: string; logo?: string; showName?: boolea
   { name: 'Supreme', logo: supremeLogo, showName: true },
   { name: 'Sayed Farms', logo: sayedLogo },
   { name: 'Yammfy Farms', logo: yammfyLogo },
+  { name: 'Findan' },
+  { name: 'Nastech' },
 ];
 
 export const CORE_SERVICES = [
@@ -148,7 +150,7 @@ export const ORDERING_STEPS = [
   {
     num: '1',
     title: 'Confirm Available Hatchery Stock',
-    desc: 'Contact Adexville via WhatsApp or phone to confirm available breeds, preferred hatcheries and upcoming delivery schedules.',
+    desc: 'Contact Adexville to confirm available breeds, preferred hatcheries and upcoming delivery schedules.',
   },
   {
     num: '2',

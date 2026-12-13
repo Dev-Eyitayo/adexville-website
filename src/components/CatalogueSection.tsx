@@ -38,19 +38,22 @@ export const CatalogueSection: React.FC = () => {
             </a>
           </div>
 
-          {/* CATEGORY 1: DAY-OLD CHICKS */}
           <div className="chicks-feature">
             <div className="chicks-feature__photo">
               <img
                 src={chicksDayOldImg}
                 alt="Healthy yellow day-old broiler chicks in a ventilated hatchery delivery crate"
+                width={1152}
+                height={864}
+                loading="lazy"
+                decoding="async"
               />
             </div>
 
             <div className="chicks-feature__body">
               <div>
                 <h3 className="chicks-feature__title">Day-Old Chicks</h3>
-                <p style={{ margin: '0 0 1.25rem', color: 'var(--ink-700)' }}>
+                <p className="chicks-feature__intro">
                   Sourced from major Nigerian hatcheries and pre-booked for Monday, Thursday and
                   Saturday delivery cycles.
                 </p>
@@ -81,7 +84,6 @@ export const CatalogueSection: React.FC = () => {
             </div>
           </div>
 
-          {/* CATEGORY 2: SPECIALTY POULTRY */}
           <div className="specialty-band">
             <div className="specialty-band__content">
               <h3 className="specialty-band__title">Specialty Poultry</h3>
@@ -116,11 +118,14 @@ export const CatalogueSection: React.FC = () => {
               <img
                 src={brahmaChickensImg}
                 alt="Large Light Brahma chickens standing in a sunlit wooden poultry pen"
+                width={1152}
+                height={864}
+                loading="lazy"
+                decoding="async"
               />
             </div>
           </div>
 
-          {/* CATEGORY 3 & 4: FARM INPUTS & EQUIPMENT + FARM PRODUCE */}
           <div className="catalogue-two-col">
             <div className="catalogue-panel">
               <div>
@@ -201,7 +206,6 @@ export const CatalogueSection: React.FC = () => {
         </div>
       </section>
 
-      {/* HATCHERY PARTNERS */}
       <section id="hatcheries" className="hatcheries-section" aria-labelledby="hatcheries-heading">
         <div className="container hatcheries-wrap">
           <div>
@@ -217,12 +221,14 @@ export const CatalogueSection: React.FC = () => {
 
           <div className="hatcheries-grid">
             {HATCHERY_PARTNERS.map((partner) => (
-              <div key={partner.name} className="hatchery-badge" title={partner.name}>
+              <div key={partner.name} className="hatchery-badge">
                 {partner.logo ? (
                   <>
                     <img
                       src={partner.logo}
                       alt={`${partner.name} logo`}
+                      loading="lazy"
+                      decoding="async"
                       className={`hatchery-badge__logo ${
                         partner.showName ? 'hatchery-badge__logo--with-label' : ''
                       }`}
@@ -242,9 +248,11 @@ export const CatalogueSection: React.FC = () => {
               )}
               target="_blank"
               rel="noopener noreferrer"
+              aria-label="Check hatchery stock availability (opens in a new tab)"
               className="hatchery-badge hatchery-badge--cta"
             >
-              Check Stock &rarr;
+              <span>Check Stock</span>
+              <i className="fa-solid fa-arrow-right" aria-hidden="true" />
             </a>
           </div>
         </div>

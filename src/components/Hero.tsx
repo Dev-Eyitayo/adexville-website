@@ -1,5 +1,5 @@
 import React from 'react';
-import heroFarmImg from '../assets/images/hero-farmer-portrait.webp';
+import heroFarmImg from '../assets/images/hero-chicks-bg.webp';
 import { BUSINESS, getWhatsAppUrl } from '../data/adexvilleData';
 
 export const Hero: React.FC = () => {
@@ -12,8 +12,12 @@ export const Hero: React.FC = () => {
       <section id="home" className="hero">
         <img
           src={heroFarmImg}
-          alt="Nigerian commercial poultry farm interior with healthy broilers, feeders, drinkers and farmer inspecting stock"
+          alt="Healthy day-old chicks on wood shavings inside a Nigerian commercial poultry brooding house with feeders and drinkers"
           className="hero__bg"
+          width={1600}
+          height={900}
+          fetchPriority="high"
+          decoding="async"
         />
         <div className="hero__overlay" aria-hidden="true" />
 
@@ -52,8 +56,8 @@ export const Hero: React.FC = () => {
       </section>
 
       <div className="dispatch-strip">
-        <div className="container dispatch-strip__grid">
-          <div className="dispatch-strip__item">
+        <ul className="container dispatch-strip__grid">
+          <li className="dispatch-strip__item">
             <span className="dispatch-strip__icon" aria-hidden="true">
               <i className="fa-solid fa-calendar-check" />
             </span>
@@ -61,19 +65,19 @@ export const Hero: React.FC = () => {
               <span className="dispatch-strip__label">Hatchery &amp; Delivery Days</span>
               <span className="dispatch-strip__value">{BUSINESS.dispatchDays}</span>
             </div>
-          </div>
+          </li>
 
-          <div className="dispatch-strip__item">
+          <li className="dispatch-strip__item">
             <span className="dispatch-strip__icon" aria-hidden="true">
               <i className="fa-solid fa-kiwi-bird" />
             </span>
             <div>
               <span className="dispatch-strip__label">Multi-Hatchery Distribution</span>
-              <span className="dispatch-strip__value">7+ Major Nigerian Hatcheries</span>
+              <span className="dispatch-strip__value">9 Major Nigerian Hatcheries</span>
             </div>
-          </div>
+          </li>
 
-          <div className="dispatch-strip__item">
+          <li className="dispatch-strip__item">
             <span className="dispatch-strip__icon" aria-hidden="true">
               <i className="fa-solid fa-truck" />
             </span>
@@ -81,8 +85,8 @@ export const Hero: React.FC = () => {
               <span className="dispatch-strip__label">Order Fulfilment</span>
               <span className="dispatch-strip__value">Ibadan Pickup &amp; Nationwide Delivery</span>
             </div>
-          </div>
-        </div>
+          </li>
+        </ul>
       </div>
     </>
   );

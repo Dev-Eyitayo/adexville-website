@@ -2,19 +2,20 @@ import { Header } from './components/Header';
 import { Hero } from './components/Hero';
 import { CatalogueSection } from './components/CatalogueSection';
 import { ServicesSection } from './components/ServicesSection';
-import { ContactAndFooter } from './components/ContactAndFooter';
+import { ContactSection, SiteFooter } from './components/ContactAndFooter';
 
 export function App() {
   return (
-    <div>
+    <>
       <Header />
-      <main>
+      <main id="main-content">
         <Hero />
         <CatalogueSection />
         <ServicesSection />
-        <ContactAndFooter />
+        <ContactSection />
       </main>
-    </div>
+      <SiteFooter />
+    </>
   );
 }
 

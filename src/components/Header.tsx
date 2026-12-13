@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { BUSINESS, getWhatsAppUrl } from '../data/adexvilleData';
 
 const NAV_LINKS = [
@@ -12,13 +12,77 @@ const NAV_LINKS = [
 
 export const Header: React.FC = () => {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
+  const menuBtnRef = useRef<HTMLButtonElement | null>(null);
+  const closeBtnRef = useRef<HTMLButtonElement | null>(null);
+  const wasOpenRef = useRef(false);
 
   const whatsappHref = getWhatsAppUrl(
     'Hello Adexville Agricultural Services, I would like to enquire about stock availability.'
   );
 
+  useEffect(() => {
+    let rafId = 0;
+    const updateProgress = () => {
+      rafId = 0;
+      const scrollTop = window.scrollY;
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      setScrollProgress(maxScroll > 0 ? Math.min(1, Math.max(0, scrollTop / maxScroll)) : 0);
+    };
+    const onScroll = () => {
+      if (!rafId) rafId = window.requestAnimationFrame(updateProgress);
+    };
+    updateProgress();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+      if (rafId) window.cancelAnimationFrame(rafId);
+    };
+  }, []);
+
+  useEffect(() => {
+    const media = window.matchMedia('(min-width: 961px)');
+    const handleViewportChange = (e: MediaQueryListEvent) => {
+      if (e.matches) setMenuOpen(false);
+    };
+    media.addEventListener('change', handleViewportChange);
+    return () => media.removeEventListener('change', handleViewportChange);
+  }, []);
+
+  useEffect(() => {
+    if (!menuOpen) {
+      document.body.style.overflow = '';
+      if (wasOpenRef.current) {
+        menuBtnRef.current?.focus();
+      }
+      wasOpenRef.current = false;
+      return;
+    }
+
+    wasOpenRef.current = true;
+    document.body.style.overflow = 'hidden';
+    closeBtnRef.current?.focus();
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setMenuOpen(false);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.body.style.overflow = '';
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [menuOpen]);
+
   return (
-    <>
+    <header className="site-header-root">
+      <a href="#main-content" className="skip-link">
+        Skip to main content
+      </a>
+
       <div className="topbar">
         <div className="topbar__inner">
           <div className="topbar__group">
@@ -45,13 +109,13 @@ export const Header: React.FC = () => {
               className="topbar__item topbar__link"
             >
               <i className="fa-solid fa-comments" aria-hidden="true" />
-              <span>Direct Enquiry</span>
+              <span>Direct Message</span>
             </a>
           </div>
         </div>
       </div>
 
-      <header className="site-header">
+      <div className="site-header">
         <div className="site-header__inner">
           <a href="#home" className="brand-lockup" aria-label="Adexville Agricultural Services Home">
             <svg className="brand-lockup__mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
@@ -95,6 +159,7 @@ export const Header: React.FC = () => {
             </a>
 
             <button
+              ref={menuBtnRef}
               type="button"
               className="mobile-menu-btn"
               aria-expanded={menuOpen}
@@ -107,16 +172,25 @@ export const Header: React.FC = () => {
           </div>
         </div>
 
+        <div className="site-header__progress-track" aria-hidden="true">
+          <div
+            className="site-header__progress-bar"
+            style={{ transform: `scaleX(${scrollProgress})` }}
+          />
+        </div>
+
         <div
           id="mobile-nav-drawer"
-          className={`mobile-drawer ${menuOpen ? 'mobile-drawer--open' : ''}`}
+          role="dialog"
+          aria-modal="true"
+          aria-label="Mobile Navigation"
           aria-hidden={!menuOpen}
+          className={`mobile-drawer ${menuOpen ? 'mobile-drawer--open' : ''}`}
         >
           <div className="mobile-drawer__top">
-            <span style={{ fontFamily: 'var(--font-heading)', fontWeight: 700, fontSize: '1.1rem' }}>
-              Adexville Agricultural Services
-            </span>
+            <span className="mobile-drawer__brand">Adexville Agricultural Services</span>
             <button
+              ref={closeBtnRef}
               type="button"
               className="mobile-drawer__close"
               onClick={() => setMenuOpen(false)}
@@ -126,33 +200,34 @@ export const Header: React.FC = () => {
             </button>
           </div>
 
-          <ul className="mobile-drawer__links">
-            {NAV_LINKS.map((item) => (
-              <li key={item.href}>
-                <a
-                  href={item.href}
-                  className="mobile-drawer__link"
-                  onClick={() => setMenuOpen(false)}
-                >
-                  {item.label}
-                </a>
-              </li>
-            ))}
-          </ul>
+          <nav className="mobile-drawer__nav" aria-label="Mobile Navigation">
+            <ul className="mobile-drawer__links">
+              {NAV_LINKS.map((item) => (
+                <li key={item.href}>
+                  <a
+                    href={item.href}
+                    className="mobile-drawer__link"
+                    onClick={() => setMenuOpen(false)}
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
 
           <a
             href={whatsappHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn btn--orange"
-            style={{ width: '100%' }}
+            className="btn btn--orange mobile-drawer__cta"
             onClick={() => setMenuOpen(false)}
           >
             <i className="fa-solid fa-comments" aria-hidden="true" />
             <span>Reserve Your Stock</span>
           </a>
         </div>
-      </header>
-    </>
+      </div>
+    </header>
   );
 };

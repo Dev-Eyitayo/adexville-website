@@ -1,6 +1,10 @@
 /* ==========================================================================
    TOP BAR & NAVIGATION
    ========================================================================== */
+.site-header-root {
+  display: contents;
+}
+
 .topbar {
   background-color: var(--green-dark);
   color: var(--white);
@@ -31,20 +35,20 @@
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  color: rgba(255, 255, 255, 0.9);
+  color: rgba(255, 255, 255, 0.92);
 }
 
 .topbar__item i {
-  color: var(--orange-brand);
+  color: var(--orange-light);
 }
 
 .topbar__dispatch strong {
-  color: #ffb27a;
+  color: var(--orange-light);
   font-weight: 600;
 }
 
 .topbar__link:hover {
-  color: #ffb27a;
+  color: var(--orange-light);
 }
 
 .site-header {
@@ -52,8 +56,23 @@
   top: 0;
   z-index: 50;
   background-color: var(--white);
-  border-bottom: 2px solid var(--green-deep);
   box-shadow: 0 2px 12px rgba(8, 97, 19, 0.08);
+}
+
+.site-header__progress-track {
+  position: relative;
+  width: 100%;
+  height: 3px;
+  background-color: var(--neutral-200);
+  overflow: hidden;
+}
+
+.site-header__progress-bar {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--green-deep) 0%, var(--green-bright) 75%, var(--orange-brand) 100%);
+  transform-origin: left center;
+  will-change: transform;
 }
 
 .site-header__inner {
@@ -72,13 +91,6 @@
   align-items: center;
   gap: 0.75rem;
   justify-self: start;
-}
-
-.site-header__actions {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  justify-self: end;
 }
 
 .brand-lockup__mark {
@@ -107,7 +119,7 @@
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--orange-brand);
+  color: var(--orange-text);
 }
 
 .site-nav {
@@ -140,6 +152,13 @@
   border-bottom-color: var(--orange-brand);
 }
 
+.site-header__actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  justify-self: end;
+}
+
 .mobile-menu-btn {
   display: none;
   align-items: center;
@@ -159,7 +178,7 @@
   inset: 0;
   z-index: 100;
   height: 100dvh;
-  background-color: rgba(5, 52, 10, 0.9);
+  background-color: rgba(5, 52, 10, 0.92);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   color: var(--white);
@@ -192,6 +211,12 @@
   border-bottom: 1px solid rgba(255, 255, 255, 0.16);
 }
 
+.mobile-drawer__brand {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
 .mobile-drawer__close {
   display: inline-flex;
   align-items: center;
@@ -206,9 +231,13 @@
   font-weight: 600;
 }
 
+.mobile-drawer__nav {
+  margin: 1.5rem 0 auto;
+}
+
 .mobile-drawer__links {
   list-style: none;
-  margin: 1.5rem 0 auto;
+  margin: 0;
   padding: 0;
 }
 
@@ -223,8 +252,18 @@
 }
 
 .mobile-drawer__link:hover {
-  color: #ffb27a;
+  color: var(--orange-light);
   transform: translateX(4px);
+}
+
+.mobile-drawer__cta {
+  width: 100%;
+}
+
+@media (min-width: 961px) {
+  .mobile-drawer {
+    display: none;
+  }
 }
 
 /* ==========================================================================
@@ -246,7 +285,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 25%;
+  object-position: center center;
 }
 
 .hero__overlay {
@@ -255,8 +294,8 @@
   background: linear-gradient(
     95deg,
     rgba(5, 52, 10, 0.92) 0%,
-    rgba(8, 97, 19, 0.82) 52%,
-    rgba(8, 97, 19, 0.54) 100%
+    rgba(8, 97, 19, 0.78) 48%,
+    rgba(8, 97, 19, 0.28) 100%
   );
 }
 
@@ -277,7 +316,7 @@
 
 .hero__lead {
   font-size: clamp(1.08rem, 1.4vw, 1.22rem);
-  color: rgba(255, 255, 255, 0.92);
+  color: rgba(255, 255, 255, 0.94);
   max-width: 58ch;
   margin: 0 0 2rem;
 }
@@ -297,31 +336,34 @@
   padding-top: 1.25rem;
   border-top: 1px solid rgba(255, 255, 255, 0.24);
   font-size: 0.95rem;
-  color: rgba(255, 255, 255, 0.9);
+  color: rgba(255, 255, 255, 0.92);
 }
 
 .hero__location i {
-  color: var(--orange-brand);
+  color: var(--orange-light);
 }
 
 /* ==========================================================================
-   DISPATCH & TRUST STRIP (Deep Green + Burnt Orange Accent)
+   DISPATCH & TRUST STRIP
    ========================================================================== */
 .dispatch-strip {
   background-color: var(--green-deep);
   color: var(--white);
-  border-top: 3px solid var(--orange-brand);
+  border-top: 3px solid #d85a00;
 }
 
 .dispatch-strip__grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
+  list-style: none;
+  margin: 0;
+  padding-block: 0;
 }
 
 .dispatch-strip__item {
   display: flex;
   align-items: center;
-  gap: 1rem;
+  gap: 0.9rem;
   padding: 1.35rem 1.5rem;
   border-right: 1px solid rgba(255, 255, 255, 0.14);
 }
@@ -335,7 +377,7 @@
 }
 
 .dispatch-strip__icon {
-  color: #ffb27a;
+  color: var(--orange-light);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -347,7 +389,7 @@
 .dispatch-strip__label {
   display: block;
   font-size: 0.82rem;
-  color: rgba(255, 255, 255, 0.78);
+  color: rgba(255, 255, 255, 0.82);
 }
 
 .dispatch-strip__value {
@@ -358,7 +400,7 @@
 }
 
 /* ==========================================================================
-   PRODUCTS SHOWCASE (Main Focus)
+   PRODUCTS SHOWCASE
    ========================================================================== */
 .products-section {
   padding-block: var(--section-pad);
@@ -376,7 +418,6 @@
   border-bottom: 2px solid var(--neutral-200);
 }
 
-/* Category 1: Day-Old Chicks Feature Band */
 .chicks-feature {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
@@ -415,6 +456,11 @@
   margin-bottom: 0.5rem;
 }
 
+.chicks-feature__intro {
+  margin: 0 0 1.25rem;
+  color: var(--ink-700);
+}
+
 .breed-pills-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -441,7 +487,6 @@
   color: var(--ink-500);
 }
 
-/* Category 2: Specialty Poultry Split Band */
 .specialty-band {
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
@@ -466,7 +511,7 @@
 }
 
 .specialty-band__desc {
-  color: rgba(255, 255, 255, 0.88);
+  color: rgba(255, 255, 255, 0.9);
   margin: 0 0 1.5rem;
 }
 
@@ -490,7 +535,7 @@
 }
 
 .specialty-list i {
-  color: #ffb27a;
+  color: var(--orange-light);
   font-size: 0.85rem;
 }
 
@@ -505,7 +550,6 @@
   object-fit: cover;
 }
 
-/* Category 3 & 4: Farm Inputs & Farm Produce Two-Panel Directory */
 .catalogue-two-col {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -523,15 +567,15 @@
   gap: 1.5rem;
 }
 
-.catalogue-panel--orange .catalogue-panel__title {
-  color: var(--ink-900);
-}
-
 .catalogue-panel__title {
   font-size: 1.5rem;
   font-weight: 700;
   color: var(--green-deep);
   margin-bottom: 0.45rem;
+}
+
+.catalogue-panel--orange .catalogue-panel__title {
+  color: var(--ink-900);
 }
 
 .catalogue-panel__intro {
@@ -566,7 +610,7 @@
 }
 
 .catalogue-panel--orange .catalogue-rows__icon {
-  color: var(--orange-brand);
+  color: var(--orange-text);
 }
 
 .catalogue-rows__name {
@@ -593,14 +637,14 @@
 
 .hatcheries-wrap {
   display: grid;
-  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
-  gap: 3rem;
+  grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
+  gap: 2.5rem;
   align-items: center;
 }
 
 .hatcheries-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 0.85rem;
 }
 
@@ -617,16 +661,14 @@
   gap: 0.35rem;
   text-align: center;
   font-family: var(--font-heading);
-  font-size: 1.15rem;
+  font-size: 1.08rem;
   font-weight: 700;
   color: var(--green-deep);
 }
 
 .hatchery-badge__logo {
-  max-width: 100%;
   max-height: 54px;
   width: auto;
-  height: auto;
   object-fit: contain;
 }
 
@@ -645,10 +687,9 @@
   background-color: var(--green-deep);
   color: var(--white);
   border-color: var(--green-deep);
-  font-size: 0.92rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  font-size: 0.9rem;
+  flex-direction: row;
+  gap: 0.4rem;
   transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
@@ -658,7 +699,7 @@
 }
 
 /* ==========================================================================
-   SERVICES SECTION (Deep Green Branded Section)
+   SERVICES SECTION
    ========================================================================== */
 .services-section {
   padding-block: var(--section-pad);
@@ -693,7 +734,7 @@
 .service-group-box__title {
   font-size: 1.35rem;
   font-weight: 700;
-  color: #ffb27a;
+  color: var(--orange-light);
   margin-bottom: 1rem;
 }
 
@@ -714,11 +755,14 @@
 }
 
 .service-check-list i {
-  color: var(--orange-brand);
+  color: var(--orange-light);
   font-size: 0.9rem;
 }
 
 .advisory-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
   display: flex;
   flex-direction: column;
   gap: 1.15rem;
@@ -734,7 +778,7 @@
 .advisory-item p {
   margin: 0;
   font-size: 0.94rem;
-  color: rgba(255, 255, 255, 0.85);
+  color: rgba(255, 255, 255, 0.88);
 }
 
 /* ==========================================================================
@@ -762,6 +806,10 @@
   margin-bottom: 1.5rem;
 }
 
+.ordering-banner__heading {
+  margin-bottom: 0.25rem;
+}
+
 .ordering-banner__days {
   font-family: var(--font-heading);
   font-size: clamp(1.25rem, 2.2vw, 1.65rem);
@@ -773,7 +821,9 @@
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1.5rem;
-  padding-top: 1.25rem;
+  list-style: none;
+  margin: 0;
+  padding: 1.25rem 0 0;
   border-top: 1px solid var(--neutral-200);
 }
 
@@ -782,7 +832,7 @@
   font-family: var(--font-heading);
   font-weight: 700;
   font-size: 0.85rem;
-  color: var(--orange-brand);
+  color: var(--orange-text);
   margin-bottom: 0.35rem;
 }
 
@@ -839,7 +889,40 @@
 }
 
 .contact-info-row a:hover {
-  color: var(--orange-brand);
+  color: var(--orange-text);
+}
+
+.contact-maps-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.35rem;
+  color: var(--orange-text);
+  font-weight: 600;
+}
+
+.contact-phones-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.contact-phone-item {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  flex-wrap: wrap;
+}
+
+.contact-phone-item__tel,
+.contact-direct-link {
+  font-weight: 600;
+}
+
+.contact-phone-item__wa {
+  color: var(--green-deep);
+  font-weight: 600;
+  font-size: 0.9rem;
 }
 
 .contact-form-box {
@@ -889,13 +972,32 @@
   color: var(--ink-900);
 }
 
+.form-submit-btn {
+  width: 100%;
+}
+
+.form-fallback-note {
+  margin: 0.5rem 0 0;
+  padding: 0.75rem 0.9rem;
+  background-color: var(--green-tint);
+  border: 1px solid var(--neutral-200);
+  border-radius: var(--radius-sm);
+  font-size: 0.92rem;
+}
+
+.form-fallback-note a {
+  color: var(--green-deep);
+  font-weight: 700;
+  text-decoration: underline;
+}
+
 /* ==========================================================================
-   FOOTER (Deep Green Branded)
+   FOOTER
    ========================================================================== */
 .site-footer {
   background-color: var(--green-dark);
   color: var(--white);
-  border-top: 4px solid var(--orange-brand);
+  border-top: 4px solid #d85a00;
   padding-block: 3.5rem 2rem;
 }
 
@@ -907,10 +1009,35 @@
   border-bottom: 1px solid rgba(255, 255, 255, 0.16);
 }
 
+.footer-brand {
+  margin-bottom: 0.85rem;
+}
+
+.footer-brand__mark {
+  width: 2.5rem;
+  height: 2.5rem;
+  flex-shrink: 0;
+}
+
+.footer-brand__name {
+  color: var(--white);
+}
+
+.footer-brand__sub {
+  color: var(--orange-light);
+}
+
+.footer-brand__desc {
+  color: rgba(255, 255, 255, 0.86);
+  margin: 0;
+  max-width: 34ch;
+  font-size: 0.95rem;
+}
+
 .footer-col__heading {
   font-size: 0.95rem;
   font-weight: 700;
-  color: #ffb27a;
+  color: var(--orange-light);
   margin-bottom: 1rem;
 }
 
@@ -922,16 +1049,21 @@
   flex-direction: column;
   gap: 0.55rem;
   font-size: 0.95rem;
-  color: rgba(255, 255, 255, 0.86);
+  color: rgba(255, 255, 255, 0.88);
 }
 
 .footer-list a:hover {
-  color: #ffb27a;
+  color: var(--orange-light);
+}
+
+.footer-list__icon {
+  margin-right: 0.45rem;
 }
 
 .footer-socials {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 0.75rem;
   margin-top: 1.25rem;
 }
@@ -962,7 +1094,18 @@
   flex-wrap: wrap;
   padding-top: 1.5rem;
   font-size: 0.88rem;
-  color: rgba(255, 255, 255, 0.75);
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.footer-credit-link {
+  color: var(--orange-light);
+  font-weight: 600;
+  transition: color 0.15s ease;
+}
+
+.footer-credit-link:hover {
+  color: var(--white);
+  text-decoration: underline;
 }
 
 /* ==========================================================================
@@ -998,11 +1141,7 @@
   }
 }
 
-@media (max-width: 768px) {
-  .topbar__group:first-child .topbar__item:first-child {
-    display: none;
-  }
-
+@media (max-width: 960px) {
   .site-header__inner {
     display: flex;
     justify-content: space-between;
@@ -1015,6 +1154,21 @@
 
   .mobile-menu-btn {
     display: inline-flex;
+  }
+}
+
+@media (max-width: 768px) {
+  .topbar__group:first-child .topbar__item:first-child {
+    display: none;
+  }
+
+  .hero__overlay {
+    background: linear-gradient(
+      180deg,
+      rgba(5, 52, 10, 0.88) 0%,
+      rgba(8, 97, 19, 0.84) 65%,
+      rgba(5, 52, 10, 0.72) 100%
+    );
   }
 
   .breed-pills-grid,

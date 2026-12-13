@@ -44,14 +44,14 @@ export const ServicesSection: React.FC = () => {
 
           <div className="service-group-box">
             <h3 className="service-group-box__title">Consultancy &amp; Farm Advisory</h3>
-            <div className="advisory-list">
+            <ul className="advisory-list">
               {ADVISORY_SERVICES.map((item) => (
-                <div key={item.title} className="advisory-item">
+                <li key={item.title} className="advisory-item">
                   <h4>{item.title}</h4>
                   <p>{item.description}</p>
-                </div>
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
         </div>
       </div>

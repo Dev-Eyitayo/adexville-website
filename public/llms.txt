@@ -3,6 +3,7 @@
 > Nigerian agribusiness supplier and multi-hatchery distributor based in Ibadan, Oyo State, Nigeria.
 
 ## Location & Contact
+- Website: https://adexville.vercel.app/
 - Address: Obasanjo Farm, Oluyole Industrial Estate, Ring Road, Ibadan, Oyo State, Nigeria
 - Telephone / WhatsApp: +234 703 186 9101, +234 812 900 7420
 - Email: adexville730@gmail.com
@@ -18,7 +19,7 @@
 - Farm Produce & Livestock: Point-of-lay pullets, farm-fresh eggs, mature chickens, fisheries, crop production inputs
 
 ## Hatchery Partners Sourced
-- CHI Farms, Agrited, Amo Farm Sieberer Hatchery, Zartech, Supreme, Sayed Farms, Yammfy Farms
+- CHI Farms, Agrited, Amo Farm Sieberer Hatchery, Zartech, Supreme, Sayed Farms, Yammfy Farms, Findan, Nastech
 
 ## Services & Advisory
 - Day-old bird sales, point-of-lay pullets supply, egg supply, poultry equipment sales, farm management, egg production, livestock supply, crop production, feeds, farm equipment
