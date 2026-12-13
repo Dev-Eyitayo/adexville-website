@@ -1,6 +1,6 @@
 import React from 'react';
-import chicksDayOldImg from '../assets/images/chicks-day-old.jpg';
-import brahmaChickensImg from '../assets/images/brahma-chickens.jpg';
+import chicksDayOldImg from '../assets/images/chicks-day-old.webp';
+import brahmaChickensImg from '../assets/images/brahma-chickens.webp';
 import {
   DAY_OLD_BREEDS,
   FARM_INPUTS_LIST,

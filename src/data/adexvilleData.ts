@@ -94,13 +94,13 @@ export const FARM_PRODUCE_LIST = [
   },
 ];
 
-import chiLogo from '../assets/logos/chi.png';
-import agritedLogo from '../assets/logos/agrited.png';
-import amoLogo from '../assets/logos/amo.jpg';
-import zartechLogo from '../assets/logos/zartech.png';
-import supremeLogo from '../assets/logos/supreme.png';
-import sayedLogo from '../assets/logos/sayed.png';
-import yammfyLogo from '../assets/logos/yammfy.jpeg';
+import chiLogo from '../assets/logos/chi.webp';
+import agritedLogo from '../assets/logos/agrited.webp';
+import amoLogo from '../assets/logos/amo.webp';
+import zartechLogo from '../assets/logos/zartech.webp';
+import supremeLogo from '../assets/logos/supreme.webp';
+import sayedLogo from '../assets/logos/sayed.webp';
+import yammfyLogo from '../assets/logos/yammfy.webp';
 
 export const HATCHERY_PARTNERS: { name: string; logo?: string; showName?: boolean }[] = [
   { name: 'CHI Farms', logo: chiLogo },

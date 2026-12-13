@@ -1,5 +1,5 @@
 import React from 'react';
-import heroFarmImg from '../assets/images/hero-farmer-portrait.jpg';
+import heroFarmImg from '../assets/images/hero-farmer-portrait.webp';
 import { BUSINESS, getWhatsAppUrl } from '../data/adexvilleData';
 
 export const Hero: React.FC = () => {
