@@ -19,7 +19,7 @@ export const Hero: React.FC = () => {
 
         <div className="container">
           <div className="hero__content">
-            <h1 className="hero__title">Day-Old Chicks, Poultry &amp; Farm Supplies.</h1>
+            <h1 className="hero__title">Day-Old Chicks, Poultry &amp; Farm Supplies</h1>
 
             <p className="hero__lead">
               Your source for quality poultry breeds, hatchery-sourced day-old birds, livestock

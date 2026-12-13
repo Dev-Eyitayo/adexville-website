@@ -327,15 +327,12 @@
 }
 
 .dispatch-strip__icon {
-  width: 2.6rem;
-  height: 2.6rem;
-  border-radius: var(--radius-sm);
-  background-color: rgba(255, 255, 255, 0.12);
   color: #ffb27a;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.1rem;
+  font-size: 1.25rem;
+  width: 1.5rem;
   flex-shrink: 0;
 }
 
@@ -420,7 +417,6 @@
   padding: 0.85rem 1rem;
   background-color: var(--white);
   border: 1px solid var(--neutral-200);
-  border-left: 3px solid var(--green-bright);
   border-radius: var(--radius-sm);
 }
 
@@ -510,7 +506,6 @@
 
 .catalogue-panel {
   border: 1px solid var(--neutral-200);
-  border-top: 4px solid var(--green-deep);
   border-radius: var(--radius-md);
   background-color: var(--neutral-50);
   padding: clamp(1.5rem, 3vw, 2.25rem);
@@ -520,8 +515,8 @@
   gap: 1.5rem;
 }
 
-.catalogue-panel--orange {
-  border-top-color: var(--orange-brand);
+.catalogue-panel--orange .catalogue-panel__title {
+  color: var(--ink-900);
 }
 
 .catalogue-panel__title {
@@ -552,20 +547,17 @@
 }
 
 .catalogue-rows__icon {
-  width: 2rem;
-  height: 2rem;
-  border-radius: var(--radius-sm);
-  background-color: var(--green-tint);
+  width: 1.5rem;
   color: var(--green-deep);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  margin-top: 0.1rem;
+  margin-top: 0.25rem;
+  font-size: 1rem;
 }
 
 .catalogue-panel--orange .catalogue-rows__icon {
-  background-color: rgba(216, 90, 0, 0.12);
   color: var(--orange-brand);
 }
 
@@ -620,7 +612,6 @@
   font-size: 1.15rem;
   font-weight: 700;
   color: var(--green-deep);
-  transition: border-color 0.2s ease, transform 0.15s ease;
 }
 
 .hatchery-badge__logo {
@@ -642,11 +633,6 @@
   line-height: 1.1;
 }
 
-.hatchery-badge:hover {
-  border-color: var(--orange-brand);
-  transform: translateY(-2px);
-}
-
 .hatchery-badge--cta {
   background-color: var(--green-deep);
   color: var(--white);
@@ -655,6 +641,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
 .hatchery-badge--cta:hover {
@@ -753,7 +740,6 @@
 .ordering-banner {
   background-color: var(--green-tint);
   border: 1px solid var(--neutral-200);
-  border-left: 5px solid var(--orange-brand);
   border-radius: var(--radius-md);
   padding: 1.75rem clamp(1.5rem, 3vw, 2.5rem);
   margin-bottom: 3rem;
@@ -826,15 +812,14 @@
 }
 
 .contact-info-row__icon {
-  width: 2.25rem;
-  height: 2.25rem;
-  border-radius: var(--radius-sm);
-  background-color: var(--green-tint);
+  width: 1.5rem;
   color: var(--green-deep);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
+  margin-top: 0.25rem;
+  font-size: 1.05rem;
 }
 
 .contact-info-row strong {

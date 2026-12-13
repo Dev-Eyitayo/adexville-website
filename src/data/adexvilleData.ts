@@ -100,6 +100,7 @@ import amoLogo from '../assets/logos/amo.jpg';
 import zartechLogo from '../assets/logos/zartech.png';
 import supremeLogo from '../assets/logos/supreme.png';
 import sayedLogo from '../assets/logos/sayed.png';
+import yammfyLogo from '../assets/logos/yammfy.jpeg';
 
 export const HATCHERY_PARTNERS: { name: string; logo?: string; showName?: boolean }[] = [
   { name: 'CHI Farms', logo: chiLogo },
@@ -108,7 +109,7 @@ export const HATCHERY_PARTNERS: { name: string; logo?: string; showName?: boolea
   { name: 'Zartech', logo: zartechLogo, showName: true },
   { name: 'Supreme', logo: supremeLogo, showName: true },
   { name: 'Sayed Farms', logo: sayedLogo },
-  { name: 'Yammfy' },
+  { name: 'Yammfy Farms', logo: yammfyLogo },
 ];
 
 export const CORE_SERVICES = [
