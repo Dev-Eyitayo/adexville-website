@@ -356,20 +356,17 @@
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   list-style: none;
-  margin: 0;
+  margin-block: 0;
   padding-block: 0;
 }
 
 .dispatch-strip__item {
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 0.9rem;
   padding: 1.35rem 1.5rem;
   border-right: 1px solid rgba(255, 255, 255, 0.14);
-}
-
-.dispatch-strip__item:first-child {
-  padding-left: 0;
 }
 
 .dispatch-strip__item:last-child {
@@ -1127,6 +1124,7 @@
   }
 
   .dispatch-strip__item {
+    justify-content: flex-start;
     padding-inline: 0;
     border-right: none;
     border-bottom: 1px solid rgba(255, 255, 255, 0.14);
