@@ -88,7 +88,7 @@ export const Header: React.FC = () => {
               className="btn btn--orange btn--sm"
             >
               <i className="fa-solid fa-comments" aria-hidden="true" />
-              <span>Enquire Now</span>
+              <span>Reserve Your Stock</span>
             </a>
           </nav>
 
