@@ -152,6 +152,23 @@ export const ContactAndFooter: React.FC = () => {
                     </a>
                   </div>
                 </div>
+
+                <div className="contact-info-row">
+                  <span className="contact-info-row__icon" aria-hidden="true">
+                    <i className="fa-brands fa-facebook-f" />
+                  </span>
+                  <div>
+                    <strong>Facebook</strong>
+                    <a
+                      href={BUSINESS.facebookUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      style={{ fontWeight: 600 }}
+                    >
+                      Adexville Agricultural Services
+                    </a>
+                  </div>
+                </div>
               </div>
             </div>
 
@@ -271,6 +288,16 @@ export const ContactAndFooter: React.FC = () => {
                 >
                   <i className="fa-brands fa-instagram" aria-hidden="true" />
                   <span>{BUSINESS.instagramHandle}</span>
+                </a>
+                <a
+                  href={BUSINESS.facebookUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="social-btn"
+                  aria-label="Adexville Agricultural Services on Facebook"
+                >
+                  <i className="fa-brands fa-facebook-f" aria-hidden="true" />
+                  <span>Facebook</span>
                 </a>
                 <a
                   href={getWhatsAppUrl('Hello Adexville Agricultural Services, I would like to make an enquiry.')}

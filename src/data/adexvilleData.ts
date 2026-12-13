@@ -1,7 +1,8 @@
 export const BUSINESS = {
   name: 'Adexville Agricultural Services',
-  instagramHandle: '@adeville_farms',
-  instagramUrl: 'https://www.instagram.com/adeville_farms/',
+  instagramHandle: '@adexville_farm',
+  instagramUrl: 'https://www.instagram.com/adexville_farm/',
+  facebookUrl: 'https://web.facebook.com/profile.php?id=100063699963999',
   address: 'Obasanjo Farm, Oluyole Industrial Estate, Ring Road, Ibadan, Oyo State, Nigeria.',
   shortLocation: 'Obasanjo Farm, Oluyole Industrial Estate, Ring Road, Ibadan',
   phones: [
