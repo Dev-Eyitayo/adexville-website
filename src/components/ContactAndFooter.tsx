@@ -286,7 +286,7 @@ export const ContactAndFooter: React.FC = () => {
             </div>
 
             <div>
-              <h3 className="footer-col__heading">Navigation</h3>
+              <h3 className="footer-col__heading">Quick Links</h3>
               <ul className="footer-list">
                 <li><a href="#home">Home</a></li>
                 <li><a href="#products">Products</a></li>

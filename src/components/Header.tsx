@@ -81,27 +81,30 @@ export const Header: React.FC = () => {
                 </li>
               ))}
             </ul>
+          </nav>
+
+          <div className="site-header__actions">
             <a
               href={whatsappHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn btn--orange btn--sm"
+              className="btn btn--orange btn--sm site-header__cta"
             >
               <i className="fa-solid fa-comments" aria-hidden="true" />
               <span>Reserve Your Stock</span>
             </a>
-          </nav>
 
-          <button
-            type="button"
-            className="mobile-menu-btn"
-            aria-expanded={menuOpen}
-            aria-controls="mobile-nav-drawer"
-            onClick={() => setMenuOpen((prev) => !prev)}
-          >
-            <i className={`fa-solid ${menuOpen ? 'fa-xmark' : 'fa-bars'}`} aria-hidden="true" />
-            <span>{menuOpen ? 'Close' : 'Menu'}</span>
-          </button>
+            <button
+              type="button"
+              className="mobile-menu-btn"
+              aria-expanded={menuOpen}
+              aria-controls="mobile-nav-drawer"
+              onClick={() => setMenuOpen((prev) => !prev)}
+            >
+              <i className={`fa-solid ${menuOpen ? 'fa-xmark' : 'fa-bars'}`} aria-hidden="true" />
+              <span>{menuOpen ? 'Close' : 'Menu'}</span>
+            </button>
+          </div>
         </div>
 
         <div
