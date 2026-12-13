@@ -216,9 +216,17 @@ export const CatalogueSection: React.FC = () => {
           </div>
 
           <div className="hatcheries-grid">
-            {HATCHERY_PARTNERS.map((name) => (
-              <div key={name} className="hatchery-badge">
-                {name}
+            {HATCHERY_PARTNERS.map((partner) => (
+              <div key={partner.name} className="hatchery-badge" title={partner.name}>
+                {partner.logo ? (
+                  <img
+                    src={partner.logo}
+                    alt={`${partner.name} logo`}
+                    className="hatchery-badge__logo"
+                  />
+                ) : (
+                  <span>{partner.name}</span>
+                )}
               </div>
             ))}
             <a

@@ -94,14 +94,21 @@ export const FARM_PRODUCE_LIST = [
   },
 ];
 
-export const HATCHERY_PARTNERS = [
-  'CHI',
-  'Agrited',
-  'Amo',
-  'Zartech',
-  'Supreme',
-  'Sayed',
-  'Yammfy',
+import chiLogo from '../assets/logos/chi.png';
+import agritedLogo from '../assets/logos/agrited.png';
+import amoLogo from '../assets/logos/amo.jpg';
+import zartechLogo from '../assets/logos/zartech.png';
+import supremeLogo from '../assets/logos/supreme.png';
+import sayedLogo from '../assets/logos/sayed.png';
+
+export const HATCHERY_PARTNERS: { name: string; logo?: string }[] = [
+  { name: 'CHI Farms', logo: chiLogo },
+  { name: 'Agrited', logo: agritedLogo },
+  { name: 'Amo Farm', logo: amoLogo },
+  { name: 'Zartech', logo: zartechLogo },
+  { name: 'Supreme', logo: supremeLogo },
+  { name: 'Sayed Farms', logo: sayedLogo },
+  { name: 'Yammfy' },
 ];
 
 export const CORE_SERVICES = [
