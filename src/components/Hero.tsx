@@ -38,8 +38,8 @@ export const Hero: React.FC = () => {
                 rel="noopener noreferrer"
                 className="btn btn--outline-white"
               >
-                <i className="fa-brands fa-whatsapp" aria-hidden="true" />
-                <span>Chat on WhatsApp</span>
+                <i className="fa-solid fa-comments" aria-hidden="true" />
+                <span>Speak With Us</span>
               </a>
             </div>
 

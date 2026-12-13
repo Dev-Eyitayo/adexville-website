@@ -24,7 +24,7 @@ export const ServicesSection: React.FC = () => {
             rel="noopener noreferrer"
             className="btn btn--orange"
           >
-            <i className="fa-brands fa-whatsapp" aria-hidden="true" />
+            <i className="fa-solid fa-comments" aria-hidden="true" />
             <span>Speak With Our Team</span>
           </a>
         </div>

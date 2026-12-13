@@ -33,7 +33,7 @@ export const CatalogueSection: React.FC = () => {
               rel="noopener noreferrer"
               className="btn btn--green"
             >
-              <i className="fa-brands fa-whatsapp" aria-hidden="true" />
+              <i className="fa-solid fa-comments" aria-hidden="true" />
               <span>Request Current Stock</span>
             </a>
           </div>
@@ -74,7 +74,7 @@ export const CatalogueSection: React.FC = () => {
                   rel="noopener noreferrer"
                   className="btn btn--orange"
                 >
-                  <i className="fa-brands fa-whatsapp" aria-hidden="true" />
+                  <i className="fa-solid fa-arrow-right" aria-hidden="true" />
                   <span>Enquire for Day-Old Chicks</span>
                 </a>
               </div>
@@ -107,7 +107,7 @@ export const CatalogueSection: React.FC = () => {
                 rel="noopener noreferrer"
                 className="btn btn--orange"
               >
-                <i className="fa-brands fa-whatsapp" aria-hidden="true" />
+                <i className="fa-solid fa-arrow-right" aria-hidden="true" />
                 <span>Enquire for Specialty Poultry</span>
               </a>
             </div>
@@ -154,7 +154,7 @@ export const CatalogueSection: React.FC = () => {
                   rel="noopener noreferrer"
                   className="btn btn--outline-green"
                 >
-                  <i className="fa-brands fa-whatsapp" aria-hidden="true" />
+                  <i className="fa-solid fa-arrow-right" aria-hidden="true" />
                   <span>Enquire About Feeds &amp; Equipment</span>
                 </a>
               </div>
@@ -192,7 +192,7 @@ export const CatalogueSection: React.FC = () => {
                   rel="noopener noreferrer"
                   className="btn btn--orange"
                 >
-                  <i className="fa-brands fa-whatsapp" aria-hidden="true" />
+                  <i className="fa-solid fa-arrow-right" aria-hidden="true" />
                   <span>Enquire About Produce &amp; Livestock</span>
                 </a>
               </div>

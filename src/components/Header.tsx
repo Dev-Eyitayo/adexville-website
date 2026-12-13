@@ -20,7 +20,7 @@ export const Header: React.FC = () => {
   return (
     <>
       <div className="topbar">
-        <div className="container topbar__inner">
+        <div className="topbar__inner">
           <div className="topbar__group">
             <span className="topbar__item">
               <i className="fa-solid fa-location-dot" aria-hidden="true" />
@@ -44,15 +44,15 @@ export const Header: React.FC = () => {
               rel="noopener noreferrer"
               className="topbar__item topbar__link"
             >
-              <i className="fa-brands fa-whatsapp" aria-hidden="true" />
-              <span>WhatsApp</span>
+              <i className="fa-solid fa-comments" aria-hidden="true" />
+              <span>Direct Enquiry</span>
             </a>
           </div>
         </div>
       </div>
 
       <header className="site-header">
-        <div className="container site-header__inner">
+        <div className="site-header__inner">
           <a href="#home" className="brand-lockup" aria-label="Adexville Agricultural Services Home">
             <svg className="brand-lockup__mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
               <rect width="64" height="64" rx="6" fill="#086113" />
@@ -87,8 +87,8 @@ export const Header: React.FC = () => {
               rel="noopener noreferrer"
               className="btn btn--orange btn--sm"
             >
-              <i className="fa-brands fa-whatsapp" aria-hidden="true" />
-              <span>Chat on WhatsApp</span>
+              <i className="fa-solid fa-comments" aria-hidden="true" />
+              <span>Enquire Now</span>
             </a>
           </nav>
 
@@ -107,7 +107,22 @@ export const Header: React.FC = () => {
         <div
           id="mobile-nav-drawer"
           className={`mobile-drawer ${menuOpen ? 'mobile-drawer--open' : ''}`}
+          aria-hidden={!menuOpen}
         >
+          <div className="mobile-drawer__top">
+            <span style={{ fontFamily: 'var(--font-heading)', fontWeight: 700, fontSize: '1.1rem' }}>
+              Adexville Agricultural Services
+            </span>
+            <button
+              type="button"
+              className="mobile-drawer__close"
+              onClick={() => setMenuOpen(false)}
+            >
+              <i className="fa-solid fa-xmark" aria-hidden="true" />
+              <span>Close</span>
+            </button>
+          </div>
+
           <ul className="mobile-drawer__links">
             {NAV_LINKS.map((item) => (
               <li key={item.href}>
@@ -121,15 +136,17 @@ export const Header: React.FC = () => {
               </li>
             ))}
           </ul>
+
           <a
             href={whatsappHref}
             target="_blank"
             rel="noopener noreferrer"
             className="btn btn--orange"
             style={{ width: '100%' }}
+            onClick={() => setMenuOpen(false)}
           >
-            <i className="fa-brands fa-whatsapp" aria-hidden="true" />
-            <span>Chat on WhatsApp</span>
+            <i className="fa-solid fa-comments" aria-hidden="true" />
+            <span>Enquire Now</span>
           </a>
         </div>
       </header>

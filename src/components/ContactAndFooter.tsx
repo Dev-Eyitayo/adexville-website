@@ -41,8 +41,8 @@ export const ContactAndFooter: React.FC = () => {
                 rel="noopener noreferrer"
                 className="btn btn--orange"
               >
-                <i className="fa-brands fa-whatsapp" aria-hidden="true" />
-                <span>Pre-Book on WhatsApp</span>
+                <i className="fa-solid fa-calendar-check" aria-hidden="true" />
+                <span>Pre-Book Your Order</span>
               </a>
             </div>
 
@@ -156,10 +156,10 @@ export const ContactAndFooter: React.FC = () => {
             </div>
 
             <div className="contact-form-box">
-              <h3>Quick WhatsApp Enquiry</h3>
+              <h3>Quick Order Enquiry</h3>
               <p>
-                Fill in your order details below to open a pre-filled WhatsApp message directly with
-                our Ibadan sales desk.
+                Fill in your order details below and send your enquiry directly to our Ibadan sales
+                desk.
               </p>
 
               <form onSubmit={handleSubmit} className="form-stack">
@@ -214,8 +214,8 @@ export const ContactAndFooter: React.FC = () => {
                 </div>
 
                 <button type="submit" className="btn btn--green" style={{ width: '100%' }}>
-                  <i className="fa-brands fa-whatsapp" aria-hidden="true" />
-                  <span>Send Enquiry on WhatsApp</span>
+                  <i className="fa-solid fa-paper-plane" aria-hidden="true" />
+                  <span>Send Enquiry</span>
                 </button>
               </form>
             </div>
