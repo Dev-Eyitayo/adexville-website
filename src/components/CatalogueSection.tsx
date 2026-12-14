@@ -13,14 +13,21 @@ import {
 export const CatalogueSection: React.FC = () => {
   return (
     <>
-      <section id="products" className="products-section" aria-labelledby="products-heading">
-        <div className="container">
-          <div className="products-header">
+      <section
+        id="products"
+        className="bg-white py-[clamp(3.75rem,6vw,5.5rem)]"
+        aria-labelledby="products-heading"
+      >
+        <div className="mx-auto w-full max-w-[1280px] px-5 sm:px-8 lg:px-10">
+          <div className="mb-11 flex flex-wrap items-end justify-between gap-8 border-b-2 border-neutral-200 pb-6">
             <div>
-              <h2 id="products-heading" className="section-heading">
+              <h2
+                id="products-heading"
+                className="text-[clamp(1.85rem,3vw,2.5rem)] font-bold text-green-deep"
+              >
                 Products &amp; Farm Supplies
               </h2>
-              <p className="section-lead">
+              <p className="mt-3 mb-0 max-w-[62ch] text-[1.08rem] text-ink-700">
                 Adexville supplies day-old chicks, specialty poultry, commercial feeds, brooding
                 hardware and farm produce for commercial farms and smallholder operators.
               </p>
@@ -31,15 +38,15 @@ export const CatalogueSection: React.FC = () => {
               )}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn btn--green"
+              className="inline-flex items-center justify-center gap-2 rounded border-2 border-green-deep bg-green-deep px-6 py-3.5 text-center font-heading text-[0.95rem] font-semibold text-white transition hover:border-green-bright hover:bg-green-bright active:scale-[0.98]"
             >
               <i className="fa-solid fa-comments" aria-hidden="true" />
               <span>Request Current Stock</span>
             </a>
           </div>
 
-          <div className="chicks-feature">
-            <div className="chicks-feature__photo">
+          <div className="mb-12 grid grid-cols-1 items-stretch gap-0 overflow-hidden rounded-lg border border-neutral-200 bg-neutral-50 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:gap-10">
+            <div className="relative min-h-[360px]">
               <img
                 src={chicksDayOldImg}
                 alt="Healthy yellow day-old broiler chicks in a ventilated hatchery delivery crate"
@@ -47,22 +54,28 @@ export const CatalogueSection: React.FC = () => {
                 height={864}
                 loading="lazy"
                 decoding="async"
+                className="h-full w-full object-cover"
               />
             </div>
 
-            <div className="chicks-feature__body">
+            <div className="flex flex-col justify-between gap-6 p-[clamp(1.75rem,3vw,2.5rem)]">
               <div>
-                <h3 className="chicks-feature__title">Day-Old Chicks</h3>
-                <p className="chicks-feature__intro">
+                <h3 className="mb-2 text-[1.65rem] font-bold text-green-deep">Day-Old Chicks</h3>
+                <p className="mt-0 mb-5 text-ink-700">
                   Sourced from major Nigerian hatcheries and pre-booked for Monday, Thursday and
                   Saturday delivery cycles.
                 </p>
 
-                <div className="breed-pills-grid">
+                <div className="grid grid-cols-1 gap-3.5 md:grid-cols-2">
                   {DAY_OLD_BREEDS.map((breed) => (
-                    <div key={breed.name} className="breed-item">
-                      <div className="breed-item__name">{breed.name}</div>
-                      <div className="breed-item__note">{breed.note}</div>
+                    <div
+                      key={breed.name}
+                      className="rounded border border-neutral-200 bg-white px-4 py-3.5"
+                    >
+                      <div className="mb-0.5 font-heading text-base font-bold text-ink-900">
+                        {breed.name}
+                      </div>
+                      <div className="text-[0.88rem] text-ink-500">{breed.note}</div>
                     </div>
                   ))}
                 </div>
@@ -75,7 +88,7 @@ export const CatalogueSection: React.FC = () => {
                   )}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn btn--orange"
+                  className="inline-flex items-center justify-center gap-2 rounded border-2 border-orange-brand bg-orange-brand px-6 py-3.5 text-center font-heading text-[0.95rem] font-semibold text-white transition hover:border-orange-hover hover:bg-orange-hover active:scale-[0.98]"
                 >
                   <i className="fa-solid fa-arrow-right" aria-hidden="true" />
                   <span>Enquire for Day-Old Chicks</span>
@@ -84,18 +97,21 @@ export const CatalogueSection: React.FC = () => {
             </div>
           </div>
 
-          <div className="specialty-band">
-            <div className="specialty-band__content">
-              <h3 className="specialty-band__title">Specialty Poultry</h3>
-              <p className="specialty-band__desc">
+          <div className="mb-12 grid grid-cols-1 items-center overflow-hidden rounded-lg bg-green-deep text-white lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-10">
+            <div className="p-[clamp(1.75rem,3.5vw,2.75rem)]">
+              <h3 className="mb-2 text-[1.65rem] font-bold text-white">Specialty Poultry</h3>
+              <p className="mt-0 mb-6 text-white/90">
                 Alongside commercial chickens, Adexville supplies turkeys, waterfowl, game birds and
                 heritage-style poultry breeds for meat, egg and specialty farm production.
               </p>
 
-              <ul className="specialty-list">
+              <ul className="m-0 mb-7 grid list-none grid-cols-1 gap-x-6 gap-y-3 p-0 md:grid-cols-2">
                 {SPECIALTY_POULTRY.map((bird) => (
-                  <li key={bird}>
-                    <i className="fa-solid fa-check" aria-hidden="true" />
+                  <li
+                    key={bird}
+                    className="flex items-center gap-2.5 border-b border-white/15 pb-2 text-[0.98rem] font-semibold"
+                  >
+                    <i className="fa-solid fa-check text-[0.85rem] text-orange-light" aria-hidden="true" />
                     <span>{bird}</span>
                   </li>
                 ))}
@@ -107,14 +123,14 @@ export const CatalogueSection: React.FC = () => {
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn btn--orange"
+                className="inline-flex items-center justify-center gap-2 rounded border-2 border-orange-brand bg-orange-brand px-6 py-3.5 text-center font-heading text-[0.95rem] font-semibold text-white transition hover:border-orange-hover hover:bg-orange-hover active:scale-[0.98]"
               >
                 <i className="fa-solid fa-arrow-right" aria-hidden="true" />
                 <span>Enquire for Specialty Poultry</span>
               </a>
             </div>
 
-            <div className="specialty-band__photo">
+            <div className="h-full min-h-[340px]">
               <img
                 src={brahmaChickensImg}
                 alt="Large Light Brahma chickens standing in a sunlit wooden poultry pen"
@@ -122,28 +138,39 @@ export const CatalogueSection: React.FC = () => {
                 height={864}
                 loading="lazy"
                 decoding="async"
+                className="h-full w-full object-cover"
               />
             </div>
           </div>
 
-          <div className="catalogue-two-col">
-            <div className="catalogue-panel">
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
+            <div className="flex flex-col justify-between gap-6 rounded-lg border border-neutral-200 bg-neutral-50 p-[clamp(1.5rem,3vw,2.25rem)]">
               <div>
-                <h3 className="catalogue-panel__title">Farm Inputs &amp; Equipment</h3>
-                <p className="catalogue-panel__intro">
+                <h3 className="mb-2 text-2xl font-bold text-green-deep">
+                  Farm Inputs &amp; Equipment
+                </h3>
+                <p className="mt-0 mb-5 text-ink-700">
                   Commercial feeds and essential brooding equipment to prepare and run your poultry
                   or livestock house properly.
                 </p>
 
-                <ul className="catalogue-rows">
+                <ul className="m-0 list-none border-t border-neutral-200 p-0">
                   {FARM_INPUTS_LIST.map((item) => (
-                    <li key={item.name}>
-                      <span className="catalogue-rows__icon" aria-hidden="true">
+                    <li
+                      key={item.name}
+                      className="flex items-start gap-3.5 border-b border-neutral-200 py-3.5"
+                    >
+                      <span
+                        className="mt-1 inline-flex w-6 shrink-0 items-center justify-center text-base text-green-deep"
+                        aria-hidden="true"
+                      >
                         <i className={item.icon} />
                       </span>
                       <div>
-                        <span className="catalogue-rows__name">{item.name}</span>
-                        <span className="catalogue-rows__sub">{item.detail}</span>
+                        <span className="block font-heading font-bold text-ink-900">
+                          {item.name}
+                        </span>
+                        <span className="text-[0.92rem] text-ink-500">{item.detail}</span>
                       </div>
                     </li>
                   ))}
@@ -157,7 +184,7 @@ export const CatalogueSection: React.FC = () => {
                   )}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn btn--outline-green"
+                  className="inline-flex items-center justify-center gap-2 rounded border-2 border-green-deep bg-transparent px-6 py-3.5 text-center font-heading text-[0.95rem] font-semibold text-green-deep transition hover:bg-green-deep hover:text-white active:scale-[0.98]"
                 >
                   <i className="fa-solid fa-arrow-right" aria-hidden="true" />
                   <span>Enquire About Feeds &amp; Equipment</span>
@@ -165,23 +192,33 @@ export const CatalogueSection: React.FC = () => {
               </div>
             </div>
 
-            <div className="catalogue-panel catalogue-panel--orange">
+            <div className="flex flex-col justify-between gap-6 rounded-lg border border-neutral-200 bg-neutral-50 p-[clamp(1.5rem,3vw,2.25rem)]">
               <div>
-                <h3 className="catalogue-panel__title">Farm Produce &amp; Livestock</h3>
-                <p className="catalogue-panel__intro">
+                <h3 className="mb-2 text-2xl font-bold text-ink-900">
+                  Farm Produce &amp; Livestock
+                </h3>
+                <p className="mt-0 mb-5 text-ink-700">
                   Point-of-lay birds, fresh table eggs, mature market-ready chickens, fisheries and
                   crop production inputs.
                 </p>
 
-                <ul className="catalogue-rows">
+                <ul className="m-0 list-none border-t border-neutral-200 p-0">
                   {FARM_PRODUCE_LIST.map((item) => (
-                    <li key={item.name}>
-                      <span className="catalogue-rows__icon" aria-hidden="true">
+                    <li
+                      key={item.name}
+                      className="flex items-start gap-3.5 border-b border-neutral-200 py-3.5"
+                    >
+                      <span
+                        className="mt-1 inline-flex w-6 shrink-0 items-center justify-center text-base text-orange-text"
+                        aria-hidden="true"
+                      >
                         <i className={item.icon} />
                       </span>
                       <div>
-                        <span className="catalogue-rows__name">{item.name}</span>
-                        <span className="catalogue-rows__sub">{item.detail}</span>
+                        <span className="block font-heading font-bold text-ink-900">
+                          {item.name}
+                        </span>
+                        <span className="text-[0.92rem] text-ink-500">{item.detail}</span>
                       </div>
                     </li>
                   ))}
@@ -195,7 +232,7 @@ export const CatalogueSection: React.FC = () => {
                   )}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn btn--orange"
+                  className="inline-flex items-center justify-center gap-2 rounded border-2 border-orange-brand bg-orange-brand px-6 py-3.5 text-center font-heading text-[0.95rem] font-semibold text-white transition hover:border-orange-hover hover:bg-orange-hover active:scale-[0.98]"
                 >
                   <i className="fa-solid fa-arrow-right" aria-hidden="true" />
                   <span>Enquire About Produce &amp; Livestock</span>
@@ -206,22 +243,32 @@ export const CatalogueSection: React.FC = () => {
         </div>
       </section>
 
-      <section id="hatcheries" className="hatcheries-section" aria-labelledby="hatcheries-heading">
-        <div className="container hatcheries-wrap">
+      <section
+        id="hatcheries"
+        className="border-y border-neutral-200 bg-neutral-100 py-[clamp(3.75rem,6vw,5.5rem)]"
+        aria-labelledby="hatcheries-heading"
+      >
+        <div className="mx-auto grid w-full max-w-[1280px] grid-cols-1 items-center gap-10 px-5 sm:px-8 lg:grid-cols-[minmax(0,0.78fr)_minmax(0,1.22fr)] lg:px-10">
           <div>
-            <h2 id="hatcheries-heading" className="section-heading">
+            <h2
+              id="hatcheries-heading"
+              className="text-[clamp(1.85rem,3vw,2.5rem)] font-bold text-green-deep"
+            >
               Hatchery Partners
             </h2>
-            <p className="section-lead">
+            <p className="mt-3 mb-0 max-w-[62ch] text-[1.08rem] text-ink-700">
               Adexville distributes day-old chicks sourced from multiple established Nigerian
               hatcheries. Ordering through Adexville lets you request your preferred hatchery line
               and align with scheduled hatch days without relying on a single supplier.
             </p>
           </div>
 
-          <div className="hatcheries-grid">
+          <div className="grid grid-cols-2 gap-3.5 md:grid-cols-5">
             {HATCHERY_PARTNERS.map((partner) => (
-              <div key={partner.name} className="hatchery-badge">
+              <div
+                key={partner.name}
+                className="flex min-h-[92px] flex-col items-center justify-center gap-1.5 rounded border border-neutral-200 bg-white px-3.5 py-3 text-center font-heading text-[1.08rem] font-bold text-green-deep"
+              >
                 {partner.logo ? (
                   <>
                     <img
@@ -229,12 +276,14 @@ export const CatalogueSection: React.FC = () => {
                       alt={`${partner.name} logo`}
                       loading="lazy"
                       decoding="async"
-                      className={`hatchery-badge__logo ${
-                        partner.showName ? 'hatchery-badge__logo--with-label' : ''
+                      className={`w-auto object-contain ${
+                        partner.showName ? 'max-h-[44px]' : 'max-h-[54px]'
                       }`}
                     />
                     {partner.showName && (
-                      <span className="hatchery-badge__label">{partner.name}</span>
+                      <span className="text-[0.82rem] leading-[1.1] font-bold text-ink-900">
+                        {partner.name}
+                      </span>
                     )}
                   </>
                 ) : (
@@ -249,7 +298,7 @@ export const CatalogueSection: React.FC = () => {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Check hatchery stock availability (opens in a new tab)"
-              className="hatchery-badge hatchery-badge--cta"
+              className="flex min-h-[92px] flex-row items-center justify-center gap-1.5 rounded border border-green-deep bg-green-deep px-3.5 py-3 text-center font-heading text-[0.9rem] font-bold text-white transition-colors hover:border-orange-brand hover:bg-orange-brand"
             >
               <span>Check Stock</span>
               <i className="fa-solid fa-arrow-right" aria-hidden="true" />
