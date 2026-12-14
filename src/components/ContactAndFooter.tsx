@@ -264,6 +264,23 @@ export const ContactSection: React.FC = () => {
 export const SiteFooter: React.FC = () => {
   return (
     <footer className="site-footer">
+      <svg
+        className="site-footer__wave"
+        viewBox="0 0 1440 64"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+      >
+        <path
+          d="M0,42 C140,18 240,48 380,36 C500,26 580,10 700,26 C810,40 900,52 1030,30 C1140,12 1280,18 1440,38 L1440,64 L0,64 Z"
+          fill="#05440c"
+        />
+        <path
+          d="M0,42 C140,18 240,48 380,36 C500,26 580,10 700,26 C810,40 900,52 1030,30 C1140,12 1280,18 1440,38"
+          fill="none"
+          stroke="#d85a00"
+          strokeWidth="3"
+        />
+      </svg>
       <div className="container">
         <div className="footer-grid">
           <div>
@@ -384,17 +401,14 @@ export const SiteFooter: React.FC = () => {
 
         <div className="footer-bottom">
           <span>&copy; {new Date().getFullYear()} {BUSINESS.name}. All rights reserved.</span>
-          <span>
-            Dispatch Days: {BUSINESS.dispatchDays} ·{' '}
-            <a
-              href="https://eyitayo.online"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="footer-credit-link"
-            >
-              Built by Dev Eyitayo
-            </a>
-          </span>
+          <a
+            href="https://eyitayo.online"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="footer-credit-link"
+          >
+            Built by Dev Eyitayo
+          </a>
         </div>
       </div>
     </footer>
