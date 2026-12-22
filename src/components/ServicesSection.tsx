@@ -1,5 +1,6 @@
 import React from 'react';
 import { ADVISORY_SERVICES, CORE_SERVICES, getWhatsAppUrl } from '../data/adexvilleData';
+import { Reveal } from './MotionPrimitives';
 
 export const ServicesSection: React.FC = () => {
   return (
@@ -9,7 +10,7 @@ export const ServicesSection: React.FC = () => {
       aria-labelledby="services-heading"
     >
       <div className="mx-auto w-full max-w-[1280px] px-5 sm:px-8 lg:px-10">
-        <div className="mb-10 flex flex-wrap items-end justify-between gap-8 border-b border-white/18 pb-6">
+        <Reveal className="mb-10 flex flex-wrap items-end justify-between gap-8 border-b border-white/18 pb-6">
           <div>
             <h2
               id="services-heading"
@@ -34,10 +35,10 @@ export const ServicesSection: React.FC = () => {
             <i className="fa-solid fa-comments" aria-hidden="true" />
             <span>Speak With Our Team</span>
           </a>
-        </div>
+        </Reveal>
 
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
-          <div className="rounded-lg border border-white/16 bg-[#05340a]/55 p-[clamp(1.5rem,3vw,2.25rem)]">
+          <Reveal className="rounded-lg border border-white/16 bg-[#05340a]/55 p-[clamp(1.5rem,3vw,2.25rem)]">
             <h3 className="mb-4 text-[1.35rem] font-bold text-orange-light">
               Supply &amp; Production Services
             </h3>
@@ -52,9 +53,12 @@ export const ServicesSection: React.FC = () => {
                 </li>
               ))}
             </ul>
-          </div>
+          </Reveal>
 
-          <div className="rounded-lg border border-white/16 bg-[#05340a]/55 p-[clamp(1.5rem,3vw,2.25rem)]">
+          <Reveal
+            delay={0.12}
+            className="rounded-lg border border-white/16 bg-[#05340a]/55 p-[clamp(1.5rem,3vw,2.25rem)]"
+          >
             <h3 className="mb-4 text-[1.35rem] font-bold text-orange-light">
               Consultancy &amp; Farm Advisory
             </h3>
@@ -66,7 +70,7 @@ export const ServicesSection: React.FC = () => {
                 </li>
               ))}
             </ul>
-          </div>
+          </Reveal>
         </div>
       </div>
     </section>
