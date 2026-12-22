@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { BUSINESS, ORDERING_STEPS, getWhatsAppUrl } from '../data/adexvilleData';
+import { Reveal } from './MotionPrimitives';
 
 export const ContactSection: React.FC = () => {
   const [name, setName] = useState('');
@@ -33,7 +34,7 @@ export const ContactSection: React.FC = () => {
       aria-labelledby="ordering-heading"
     >
       <div className="mx-auto w-full max-w-[1280px] px-5 sm:px-8 lg:px-10">
-        <div className="mb-12 rounded-lg border border-neutral-200 bg-green-tint py-7 px-[clamp(1.5rem,3vw,2.5rem)]">
+        <Reveal className="mb-12 rounded-lg border border-neutral-200 bg-green-tint py-7 px-[clamp(1.5rem,3vw,2.5rem)]">
           <div className="mb-6 flex flex-wrap items-center justify-between gap-6">
             <div>
               <h2
@@ -70,19 +71,19 @@ export const ContactSection: React.FC = () => {
               </li>
             ))}
           </ol>
-        </div>
+        </Reveal>
 
         <section
           id="contact"
           className="grid grid-cols-1 items-start gap-10 lg:grid-cols-2"
           aria-labelledby="contact-heading"
         >
-          <div>
+          <Reveal>
             <h2
               id="contact-heading"
               className="text-[clamp(1.85rem,3vw,2.5rem)] font-bold text-green-deep"
             >
-              Contact &amp; Ibadan Location
+              Contact &amp; Location
             </h2>
             <p className="mt-3 mb-0 max-w-[62ch] text-[1.08rem] text-ink-700">
               Reach out to confirm hatchery availability, pre-book day-old birds, or arrange pickup
@@ -216,9 +217,12 @@ export const ContactSection: React.FC = () => {
                 </div>
               </div>
             </address>
-          </div>
+          </Reveal>
 
-          <div className="rounded-lg border border-neutral-200 bg-neutral-50 p-[clamp(1.5rem,3vw,2.25rem)]">
+          <Reveal
+            delay={0.1}
+            className="rounded-lg border border-neutral-200 bg-neutral-50 p-[clamp(1.5rem,3vw,2.25rem)]"
+          >
             <h3 className="mb-1.5 text-[1.4rem] font-bold text-green-deep">Quick Order Enquiry</h3>
             <p className="mt-0 mb-5 text-[0.95rem] text-ink-700">
               Fill in your order details below and send your enquiry directly to our Ibadan sales
@@ -336,7 +340,7 @@ export const ContactSection: React.FC = () => {
                 </p>
               )}
             </form>
-          </div>
+          </Reveal>
         </section>
       </div>
     </section>
@@ -439,7 +443,7 @@ export const SiteFooter: React.FC = () => {
           </div>
 
           <div>
-            <h2 className="mb-4 text-[0.95rem] font-bold text-orange-light">Navigation</h2>
+            <h2 className="mb-4 text-[0.95rem] font-bold text-orange-light">Quick Links</h2>
             <ul className="m-0 flex list-none flex-col gap-2 p-0 text-[0.95rem] text-white/88">
               <li><a href="#home" className="hover:text-orange-light">Home</a></li>
               <li><a href="#products" className="hover:text-orange-light">Products</a></li>
